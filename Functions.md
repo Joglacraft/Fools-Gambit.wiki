@@ -2,7 +2,7 @@ For all intends and purposes, if you are interacting with any of Fool's Gambit's
 
 **IMPORTANT: All these functions are subject to change in the future, as Fool's Gambit is still in early development.**
 
-- `FG.get_equivalent(key,table,passing)`
+- `FG.get_equivalent(key, table, passing)`
   - Gets the opposite value of a table.
   - `key`- The entry of the table, be it key or value, that is being passed to the function.
   - `table` - The table the function should compare against.
@@ -12,19 +12,22 @@ For all intends and purposes, if you are interacting with any of Fool's Gambit's
   FG.joker_equivalents = {
   j_joker = 'j_fg_joker'
   }
-  FG.get_equivalent('j_fg_joker',FG.joker_equivalents,'v')
+  FG.get_equivalent('j_fg_joker', FG.joker_equivalents,'v')
   -- Key provided is 'j_fg_joker'
   -- Table to look from is 'FG.joker_equivalents'
   -- Key passed is a table's value. Passing is 'v'
   -- Returns j_joker
   ```
-- `FG.alternate_card(key,card,table)`
+- `FG.alternate_card(args)`
   - Allows to switch any given card to its alternate version. Includes enhancements, editions and seals.
-  - `key` - The key of the card that it is being provided. For example: `j_joker`.
-  - `card` - The instance of the card that is being alternated.
-  - `table` - The table to compare against when alternating.
+  - `card` - Table. The card instance that should be alternated.
+  - `table = FG.joker_equivalents` - Table. (Optional) The table with original<>alternate pairs that should be used when alternating.
+  - `skip_edition = false` - Boolean. If true, the edition of the card won't be transfered to the alternate card. Do note that the new card can recieve an edition via other means.
+  - `skip_enhancement = false` - Boolean. If true, the enhancement of the card won't be transfered to the alternate card.
+  - `skip_seal = false` - Boolean. If true, the seal of the card won't be transfered to the alternate card.
+  - `skip_stickers = false` - Boolean. If true, the stickers of the card won't be transfered to the alternate card.
 
-- `FG.update_edition(old_card,new_card)`
+- `FG.update_edition(old_card, new_card)`
   - Intended to be used to alternate cards and keep their editions. Changes the edition of a card based on the edition of another card.
   - `old_card` - The card the function is taking the edition from.
   - `new_card` - The card the function is applying the edition to.
@@ -49,7 +52,7 @@ For all intends and purposes, if you are interacting with any of Fool's Gambit's
   ]]--
   ```
 
-- `FG.update_alternate_values(old_card,new_card)`
+- `FG.update_alternate_values(old_card, new_card)`
   - Intended to be used by modders to add retain scaling values when alternating jokers.
   - `old_card` - The card that values are taken from.
   - `new_card` - The card that values are being put into.
