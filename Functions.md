@@ -22,15 +22,17 @@ For all intends and purposes, if you are interacting with any of Fool's Gambit's
   - Allows to switch any given card to its alternate version. Includes enhancements, editions and seals.
   - `card` - Table. The card instance that should be alternated.
   - `table = FG.joker_equivalents` - Table. (Optional) The table with original<>alternate pairs that should be used when alternating.
-  - `skip_edition = false` - Boolean. If true, the edition of the card won't be transfered to the alternate card. Do note that the new card can recieve an edition via other means.
-  - `skip_enhancement = false` - Boolean. If true, the enhancement of the card won't be transfered to the alternate card.
-  - `skip_seal = false` - Boolean. If true, the seal of the card won't be transfered to the alternate card.
-  - `skip_stickers = false` - Boolean. If true, the stickers of the card won't be transfered to the alternate card.
-
-- `FG.update_edition(old_card, new_card)`
+  - `edition = 'keep'` - String. (Optional) Can be 'keep' to keep the edition when alternating cards, 'alternate' to alternate the current card's edition or 'ignore' (every other value will evaluate as ignore) to ignore the card's edition.
+  - `edition_ref = FG.edition_equivalents` - Table. (Optional) If `edition` is set to `alternate`, the table with key value pairs to compare and alternate editions.
+- `FG.update_edition(source, target)`
   - Intended to be used to alternate cards and keep their editions. Changes the edition of a card based on the edition of another card.
-  - `old_card` - The card the function is taking the edition from.
-  - `new_card` - The card the function is applying the edition to.
+  - `source` - The card the function is taking the edition from.
+  - `target` - The card the function is applying the edition to.
+- `FG.alternate_edition(source, target, ref)
+  - Changes and alternates the edition of a card based on the edition of another card.
+  - `source` - The card the function is taking the edition from.
+  - `target` - The card the function is applying the edition to.
+  - `ref` - The table to use to alternate editions with.
 
 - `FG.register_alternate(target_table, source_table)`
   - Intended to be used by modders to add their own entries to Fool's Gambit's internal tables. Takes two one-dimensional tables and appends them.
