@@ -2,6 +2,8 @@ For all intends and purposes, if you are interacting with any of Fool's Gambit's
 
 **IMPORTANT: All these functions are subject to change in the future, as Fool's Gambit is still in early development.**
 
+Note: parameters listed as "card" refers to the card objects withim the game.
+
 - `FG.get_equivalent(key, table, passing)`
   - Gets the opposite value of a table.
   - `key`- The entry of the table, be it key or value, that is being passed to the function.
@@ -12,32 +14,46 @@ For all intends and purposes, if you are interacting with any of Fool's Gambit's
   FG.joker_equivalents = {
   j_joker = 'j_fg_joker'
   }
-  FG.get_equivalent('j_fg_joker', FG.joker_equivalents,'v')
+  FG.get_equivalent('j_fg_joker', FG.joker_equivalents, 'v')
   -- Key provided is 'j_fg_joker'
   -- Table to look from is 'FG.joker_equivalents'
   -- Key passed is a table's value. Passing is 'v'
   -- Returns j_joker
   ```
-- `FG.alternate_card(args)`
-  - Allows to switch any given card to its alternate version. Includes enhancements, editions and seals.
+
+- `FG.alternate_card(card, ref)`
+  - Allows to switch any given card to its alternate version. Does **not** include enhancements, editions and seals.
   - `card` - Table. The card instance that should be alternated.
-  - `table = FG.joker_equivalents` - Table. (Optional) The table with original<>alternate pairs that should be used when alternating.
-  - `edition = 'keep'` - String. (Optional) Can be 'keep' to keep the edition when alternating cards, 'alternate' to alternate the current card's edition or 'ignore' (every other value will evaluate as ignore) to ignore the card's edition.
-  - `edition_ref = FG.edition_equivalents` - Table. (Optional) If `edition` is set to `alternate`, the table with key value pairs to compare and alternate editions.
-- `FG.update_edition(source, target)`
+  - `ref = FG.joker_equivalents` - Table. (Optional) The table with original<>alternate pairs that should be used when alternating.
+  - Returns the newly created card.
+
+- `FG.update_edition(source, target?)`
   - Intended to be used to alternate cards and keep their editions. Changes the edition of a card based on the edition of another card.
-  - `source` - The card the function is taking the edition from.
-  - `target` - The card the function is applying the edition to.
-- `FG.alternate_edition(source, target, ref)
+  - `source` - Table|card. The card the function is taking the edition from.
+  - `target` - Table|card. The card the function is applying the edition to. If not set, defaults to `source`.
+
+- `FG.alternate_edition(source, target?, ref?)`
   - Changes and alternates the edition of a card based on the edition of another card.
-  - `source` - The card the function is taking the edition from.
-  - `target` - The card the function is applying the edition to.
-  - `ref` - The table to use to alternate editions with.
+  - `source` - Table|card.  The card the function is taking the edition from.
+  - `target = source` - Table|card. The card the function is applying the edition to.
+  - `ref = FG.edition_equivalents` - Table. The table to use to alternate editions with.
+
+- `FG.update_enhancement(source, target?)`
+  - Intended to be used to alternate cards and keep their enhancements. Changes the enhancement of a card based on the edition of another card.
+  - `source` - Table|card. The card the function is taking the edition from.
+  - `target` - Table|card. The card the function is applying the edition to. If not set, defaults to `source`.
+
+- `FG.alternate_enhancement(source, target?, ref?)`
+  - Changes and alternates the enhancement of a card based on the enhancement of another card.
+  - `source` - Table|card.  The card the function is taking the edition from.
+  - `target = source` - Table|card. The card the function is applying the edition to.
+  - `ref = FG.enhancement_equivalents` - Table. The table to use to alternate editions with.
+
 
 - `FG.register_alternate(target_table, source_table)`
   - Intended to be used by modders to add their own entries to Fool's Gambit's internal tables. Takes two one-dimensional tables and appends them.
-  - `target_table` - The table that entries are being added to.
-  - `source_table` - The table of which entries are being taken from.
+  - `target_table` - Table. The table that entries are being added to.
+  - `source_table` - Table. The table of which entries are being taken from.
   - Example:
   ```lua
   local table_a = {
@@ -56,5 +72,5 @@ For all intends and purposes, if you are interacting with any of Fool's Gambit's
 
 - `FG.update_alternate_values(old_card, new_card)`
   - Intended to be used by modders to add retain scaling values when alternating jokers.
-  - `old_card` - The card that values are taken from.
-  - `new_card` - The card that values are being put into.
+  - `old_card` - Table. The card that values are taken from.
+  - `new_card` - Table. The card that values are being put into.
