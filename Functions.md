@@ -4,11 +4,11 @@ For all intends and purposes, if you are interacting with any of Fool's Gambit's
 
 Note: parameters listed as "card" refers to the card objects withim the game.
 
-- `FG.get_equivalent(key, table, passing)`
+- `FG.get_equivalent(key, table, passing?)`
   - Gets the opposite value of a table.
-  - `key`- The entry of the table, be it key or value, that is being passed to the function.
-  - `table` - The table the function should compare against.
-  - `passing` - Optional. A string being `k` for key or `v`for value, Tells the function if `key` is acting as the key or the value of the table.
+  - `key`- String. The entry of the table, be it key or value, that is being passed to the function.
+  - `table` - Table. The table the function should compare against.
+  - `passing` - String Optional. A string being `k` for key or `v`for value, Tells the function if `key` is acting as the key or the value of the table. If absent, will assume based on the first matching entry specified `table`.
   - Example:
   ```lua
   FG.joker_equivalents = {
@@ -21,16 +21,16 @@ Note: parameters listed as "card" refers to the card objects withim the game.
   -- Returns j_joker
   ```
 
-- `FG.alternate_card(card, ref)`
+- `FG.alternate_card(card, ref?)`
   - Allows to switch any given card to its alternate version. Does **not** include enhancements, editions and seals.
   - `card` - Table. The card instance that should be alternated.
   - `ref = FG.joker_equivalents` - Table. (Optional) The table with original<>alternate pairs that should be used when alternating.
-  - Returns the newly created card.
+  - Returns a table with the original and alternate card.
 
 - `FG.update_edition(source, target?)`
   - Intended to be used to alternate cards and keep their editions. Changes the edition of a card based on the edition of another card.
   - `source` - Table|card. The card the function is taking the edition from.
-  - `target` - Table|card. The card the function is applying the edition to. If not set, defaults to `source`.
+  - `target = source` - Table|card. The card the function is applying the edition to.
 
 - `FG.alternate_edition(source, target?, ref?)`
   - Changes and alternates the edition of a card based on the edition of another card.
@@ -41,7 +41,7 @@ Note: parameters listed as "card" refers to the card objects withim the game.
 - `FG.update_enhancement(source, target?)`
   - Intended to be used to alternate cards and keep their enhancements. Changes the enhancement of a card based on the edition of another card.
   - `source` - Table|card. The card the function is taking the edition from.
-  - `target` - Table|card. The card the function is applying the edition to. If not set, defaults to `source`.
+  - `target = source` - Table|card. The card the function is applying the edition to.
 
 - `FG.alternate_enhancement(source, target?, ref?)`
   - Changes and alternates the enhancement of a card based on the enhancement of another card.
