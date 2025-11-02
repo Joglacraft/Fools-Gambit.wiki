@@ -10,11 +10,9 @@ Vanilla enhancements are included by default, while modded enhancements aren't. 
 
   ```lua
   -- Your object
-  config = {
-    fg_data = {
-      -- Other FG data
-      base_enhancement = true
-    }
+  fg_data = {
+    -- Other FG data
+    base_enhancement = true
   }
   ```
 
